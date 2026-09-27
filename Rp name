@@ -1,0 +1,21 @@
+task.spawn(function()
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local Players = game:GetService("Players")
+
+    pcall(function()
+        local player = Players.LocalPlayer
+        local RE = ReplicatedStorage:WaitForChild("RE", 10)
+
+        local NameRemote = RE:WaitForChild("1RPNam1eTex1t", 10)
+        local ColorRemote = RE:WaitForChild("1RPNam1eColo1r", 10)
+
+        local red = Color3.new(1, 0, 0)
+        local displayName = player.DisplayName
+
+        ColorRemote:FireServer("PickingRPBioColor", red)
+        ColorRemote:FireServer("PickingRPNameColor", red)
+
+        NameRemote:FireServer("RolePlayName", "Nothing Panel")
+        NameRemote:FireServer("RolePlayBio", "_ " .. displayName .. " _")
+    end)
+end)
